@@ -12,6 +12,7 @@
     { "id": "drop", "name": "Drop", "url": "https://drop.demxane.com", "desc": "Dateien ablegen & teilen", "group": "alltag", "icon": "⇩", "host": "mini", "tag": "self-built" },
     { "id": "books", "name": "Shelfmark", "url": "https://books.demxane.com", "desc": "E-Books suchen & in die Bibliothek laden", "group": "alltag", "icon": "▤", "host": "mini" },
     { "id": "kobo", "name": "Send to Kobo", "url": "https://kobo.demxane.com", "desc": "E-Books an den Kobo schicken", "group": "alltag", "icon": "⇥", "host": "mini", "tag": "self-built" },
+    { "id": "paperless", "name": "Paperless", "url": "https://paperless.demxane.com", "desc": "Dokumente: Rechnungen, Verträge, Post, durchsuchbar", "group": "alltag", "icon": "▣", "host": "mini" },
     { "id": "homeassistant", "name": "Home Assistant", "url": "https://ha.demxane.com", "desc": "Heimautomatisierung · Dreame, Presence, Scripts", "group": "alltag", "icon": "⌂", "host": "cloud" },
 
     { "id": "hearr", "name": "Hearr", "url": "https://hearr.demxane.com", "desc": "Musikbibliothek prüfen, fehlende Alben finden", "group": "apps", "icon": "◨", "host": "mini", "tag": "self-built" },

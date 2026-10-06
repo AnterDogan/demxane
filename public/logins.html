@@ -232,6 +232,16 @@
   </article>
 
   <article class="card">
+    <header><h3>Paperless – Dokumente</h3><span class="addr">paperless.demxane.com</span></header>
+    <dl>
+      <dt>Anmelden</dt><dd><strong>Beide Türen:</strong> im Browser zuerst die Cloudflare-Seite (Google-Adresse oder Code per E-Mail), danach Benutzername und Passwort von Paperless. In den Handy-Apps (<strong>Swift Paperless</strong> auf dem iPhone, <strong>Paperless Mobile</strong> auf Android) nur Server-Adresse <span class="addr">https://paperless.demxane.com</span> plus Benutzername und Passwort, die Cloudflare-Seite kommt dort nicht.</dd>
+      <dt>Wer</dt><dd>Anter (Verwalter, sieht alles), Nathi (sieht ihre eigenen Dokumente und was Anter ihr freigibt).</dd>
+      <dt>Hinein kommt Post</dt><dd>per Teilen-Knopf aus der App, per Kamera-Scan, per Weiterleiten an <span class="addr">paperless.demxane@gmail.com</span>, oder in den Ordner <span class="addr">Paperless/consume</span> auf der PrivateCloud-Platte legen.</dd>
+      <dt>Neu</dt><dd>Anter legt das Konto an (Paperless → Einstellungen → Benutzer, Gruppe „nutzer“) <strong>und</strong> trägt die E-Mail in die Cloudflare-Gruppe „freunde“ ein (Abschnitt 5).</dd>
+    </dl>
+  </article>
+
+  <article class="card">
     <header><h3>Minecraft-Server</h3><span class="addr">minecraft.demxane.com · Port 25565</span></header>
     <dl>
       <dt>Anmelden</dt><dd>Kein Login. Es kommt nur rein, wessen Minecraft-Name auf der Liste steht.</dd>
@@ -277,10 +287,11 @@
       <tr><td>teacherr</td><td class="addr">teacherr.demxane.com</td><td>Benutzername anterdogan + Passwort</td></tr>
       <tr><td>Portainer (Docker)</td><td class="addr">portainer.demxane.com</td><td>eigener Portainer-Login</td></tr>
       <tr><td>Minecraft-Panel (Crafty)</td><td class="addr">minecraft.demxane.com</td><td>eigener Crafty-Login</td></tr>
+      <tr><td>Paperless (Dokumente) · auch Nathi</td><td class="addr">paperless.demxane.com</td><td>Benutzername + Passwort von Paperless</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="note"><p>Handy-Apps wie <strong>Helmarr</strong> reden mit Radarr, Sonarr, SABnzbd, Bazarr und Prowlarr über deren API-Schlüssel und brauchen die Cloudflare-Anmeldung nicht. Genauso der Obscurr-Kurzbefehl auf dem iPhone. Diese Ausnahmen sind bewusst so eingerichtet.</p></div>
+  <div class="note"><p>Handy-Apps wie <strong>Helmarr</strong> reden mit Radarr, Sonarr, SABnzbd, Bazarr und Prowlarr über deren API-Schlüssel und brauchen die Cloudflare-Anmeldung nicht. Genauso der Obscurr-Kurzbefehl auf dem iPhone und die Paperless-Apps (dort schützt das Paperless-Passwort). Diese Ausnahmen sind bewusst so eingerichtet.</p></div>
   <div class="note warn"><p><strong>Hearr und Obscurr</strong> liegen jetzt hinter dieser Tür, deshalb kommt niemand ausser Anter mehr hinein. In Hearr gibt es noch Plex-Konten für Nathi und Sema. Braucht eine von beiden Hearr, muss ihre E-Mail-Adresse auf die Cloudflare-Liste (Abschnitt 5).</p></div>
   <p>Im Heimnetz (WLAN zu Hause) sind diese Dienste über ihre Port-Adressen ohne jede Anmeldung erreichbar, zum Beispiel <span class="addr">192.168.1.108:7878</span> für Radarr. Deshalb gehören Gäste ins Gäste-WLAN.</p>
 
@@ -305,6 +316,7 @@
       <tr><td>Hörbücher</td><td>Konto in Audiobookshelf anlegen</td><td>App: Server-Adresse eintragen, anmelden</td></tr>
       <tr><td>Bücher auf den Kobo</td><td>Person in users.json eintragen (Name, Passwort, PIN)</td><td>Am Kobo: Name antippen, PIN, Login-Buch laden</td></tr>
       <tr><td>Minecraft</td><td>Minecraft-Namen in die Liste (whitelist add)</td><td>Server minecraft.demxane.com hinzufügen</td></tr>
+      <tr><td>Dokumente (Paperless)</td><td>Konto in Paperless anlegen (Gruppe „nutzer“) und E-Mail in die Cloudflare-Gruppe „freunde“ (<span class="addr">EXTRA_GROUPS</span> im Skript unten)</td><td>App installieren, Server-Adresse und Paperless-Login eintragen</td></tr>
       <tr><td>Verwaltungs-Dienste (Radarr &amp; Co.)</td><td>E-Mail in die Liste <span class="addr">ALLOW_EMAILS</span> in <span class="addr">mac-mini/scripts/cf-services-access.py</span>, Skript laufen lassen</td><td>Anmelden per Code an diese E-Mail. Google-Anmeldung geht nur, wenn die Adresse im Google-Projekt als Testnutzer steht</td></tr>
     </tbody>
   </table>

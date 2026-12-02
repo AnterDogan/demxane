@@ -145,7 +145,7 @@
 <main>
   <a class="mark" href="/">demxane</a>
   <h1>Logins</h1>
-  <p class="stand">Stand: 25. September 2026 · wer meldet sich wo wie an</p>
+  <p class="stand">Stand: 2. Dezember 2026 · wer meldet sich wo wie an</p>
 
   <nav class="toc" aria-label="Inhalt">
     <div class="mono">Inhalt</div>
@@ -208,8 +208,27 @@
     <header><h3>Audiobookshelf – Hörbücher</h3><span class="addr">audiobookshelf.demxane.com</span></header>
     <dl>
       <dt>Anmelden</dt><dd>Benutzername und Passwort, im Browser oder in der Audiobookshelf-App (Server-Adresse eintippen).</dd>
-      <dt>Wer</dt><dd>Anter (Verwalter), Nathi.</dd>
+      <dt>Wer</dt><dd>Anter (Verwalter), Nathi, Julia.</dd>
       <dt>Neu</dt><dd>Anter legt das Konto an: Einstellungen → Benutzer → „Benutzer hinzufügen“.</dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <header><h3>ReadMeABook – Hörbücher wünschen</h3><span class="addr">hoerbuch.demxane.com</span></header>
+    <dl>
+      <dt>Anmelden</dt><dd><strong>Beide Türen:</strong> zuerst die Cloudflare-Seite (Google-Adresse oder Code per E-Mail), danach das eigene ReadMeABook-Konto. Am bequemsten über den <strong>persönlichen Link</strong>, den Anter schickt: einmal öffnen, als Lesezeichen speichern, er funktioniert immer wieder.</dd>
+      <dt>Wer</dt><dd>Anter (Verwalter), Nathi, Julia, Gülden.</dd>
+      <dt>So geht's</dt><dd>Hörbuch suchen (deutscher Audible-Katalog, auch nach Reihe oder Sprecher), „Request“ antippen. Der Wunsch läuft sofort los, das Hörbuch erscheint nach einer Weile in <strong>Audiobookshelf</strong>. Hören geht dort mit dem Audiobookshelf-Konto.</dd>
+      <dt>Neu</dt><dd>Anter legt das Konto in ReadMeABook an (Verwaltung → Benutzer), erzeugt den persönlichen Link <strong>und</strong> trägt die E-Mail in eine Cloudflare-Gruppe ein („bücher“ oder „freunde“, Abschnitt 5).</dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <header><h3>Shelfmark – E-Books</h3><span class="addr">books.demxane.com</span></header>
+    <dl>
+      <dt>Anmelden</dt><dd>Nur die Cloudflare-Seite (Google-Adresse oder Code per E-Mail), danach kein eigenes Passwort.</dd>
+      <dt>Wer</dt><dd>Anter, Nathi, Julia, Gülden.</dd>
+      <dt>Neu</dt><dd>E-Mail in die Cloudflare-Gruppe „bücher“ (Abschnitt 5).</dd>
     </dl>
   </article>
 
@@ -281,7 +300,8 @@
       <tr><td>SABnzbd (Downloads)</td><td class="addr">sab.demxane.com</td><td>nichts</td></tr>
       <tr><td>Bazarr (Untertitel)</td><td class="addr">bazarr.demxane.com</td><td>nichts</td></tr>
       <tr><td>Prowlarr</td><td class="addr">prowlarr.demxane.com</td><td>nichts</td></tr>
-      <tr><td>Shelfmark (Bücher suchen)</td><td class="addr">shelfmark.demxane.com<br>books.demxane.com</td><td>nichts</td></tr>
+      <tr><td>Shelfmark (Bücher suchen) · books auch Nathi, Julia, Gülden</td><td class="addr">shelfmark.demxane.com<br>books.demxane.com</td><td>nichts</td></tr>
+      <tr><td>ReadMeABook (Hörbücher wünschen) · auch Nathi, Julia, Gülden</td><td class="addr">hoerbuch.demxane.com</td><td>Benutzername anter + Passwort (oder persönlicher Link)</td></tr>
       <tr><td>Obscurr (YouTube-Musik)</td><td class="addr">obscurr.demxane.com</td><td>Plex-Login der App</td></tr>
       <tr><td>Hearr (Musik-Verwaltung)</td><td class="addr">hearr.demxane.com</td><td>Plex-Login oder Passwort der App</td></tr>
       <tr><td>teacherr</td><td class="addr">teacherr.demxane.com</td><td>Benutzername anterdogan + Passwort</td></tr>
@@ -313,11 +333,13 @@
       <tr><td>Filme und Serien schauen</td><td>Plex-Konto der Person freigeben</td><td>Plex-App installieren, mit eigenem Plex-Konto anmelden</td></tr>
       <tr><td>Filme und Serien wünschen</td><td>nichts (mit Plex-Konto) oder Seerr-Konto anlegen</td><td>seerr.demxane.com → „Mit Plex anmelden“</td></tr>
       <tr><td>Fotos</td><td>Konto in Immich anlegen</td><td>Immich-App: Server-Adresse eintragen, anmelden</td></tr>
-      <tr><td>Hörbücher</td><td>Konto in Audiobookshelf anlegen</td><td>App: Server-Adresse eintragen, anmelden</td></tr>
+      <tr><td>Hörbücher hören</td><td>Konto in Audiobookshelf anlegen</td><td>App: Server-Adresse eintragen, anmelden</td></tr>
+      <tr><td>Hörbücher wünschen</td><td>Konto in ReadMeABook anlegen, persönlichen Link schicken, E-Mail in die Cloudflare-Gruppe „bücher“ (<span class="addr">EXTRA_GROUPS</span> im Skript unten)</td><td>Link öffnen, Code aus der Mail eingeben, Link als Lesezeichen speichern</td></tr>
+      <tr><td>E-Books (Shelfmark)</td><td>E-Mail in die Cloudflare-Gruppe „bücher“</td><td>books.demxane.com öffnen, Code aus der Mail eingeben</td></tr>
       <tr><td>Bücher auf den Kobo</td><td>Person in users.json eintragen (Name, Passwort, PIN)</td><td>Am Kobo: Name antippen, PIN, Login-Buch laden</td></tr>
       <tr><td>Minecraft</td><td>Minecraft-Namen in die Liste (whitelist add)</td><td>Server minecraft.demxane.com hinzufügen</td></tr>
       <tr><td>Dokumente (Paperless)</td><td>Konto in Paperless anlegen (Gruppe „nutzer“) und E-Mail in die Cloudflare-Gruppe „freunde“ (<span class="addr">EXTRA_GROUPS</span> im Skript unten)</td><td>App installieren, Server-Adresse und Paperless-Login eintragen</td></tr>
-      <tr><td>Verwaltungs-Dienste (Radarr &amp; Co.)</td><td>E-Mail in die Liste <span class="addr">ALLOW_EMAILS</span> in <span class="addr">mac-mini/scripts/cf-services-access.py</span>, Skript laufen lassen</td><td>Anmelden per Code an diese E-Mail. Google-Anmeldung geht nur, wenn die Adresse im Google-Projekt als Testnutzer steht</td></tr>
+      <tr><td>Verwaltungs-Dienste (Radarr &amp; Co.)</td><td>E-Mail in die Liste <span class="addr">ALLOW_EMAILS</span> in <span class="addr">mac-mini/scripts/cf-services-access.py</span>, Skript laufen lassen</td><td>Anmelden mit Google oder per Code an diese E-Mail</td></tr>
     </tbody>
   </table>
   </div>
@@ -329,7 +351,7 @@
     <li><strong>Google-Anmeldung meldet einen Fehler.</strong> Passiert in eingebetteten Browsern (in Apps). Code per E-Mail nehmen oder die Seite in Safari beziehungsweise Chrome öffnen.</li>
     <li><strong>„Gesperrt nach zu vielen Fehlversuchen“</strong> bei Kobo, drop oder der To-do-App: 15 Minuten warten, dann geht es wieder.</li>
     <li><strong>Eine Handy-App bekommt nur eine Anmeldeseite statt Daten.</strong> Die App spricht einen Dienst hinter der Cloudflare-Tür an, für den es keine Ausnahme gibt. Für den Schnittstellen-Pfad lässt sich eine Ausnahme anlegen (wie bei Helmarr).</li>
-    <li><strong>Nathi oder Sema kommen in einen Dienst nicht rein.</strong> Prüfen, ob der Dienst in Abschnitt 2 steht. Steht er in Abschnitt 3, ist er absichtlich nur für Anter.</li>
+    <li><strong>Nathi, Sema, Julia oder Gülden kommen in einen Dienst nicht rein.</strong> Prüfen, ob der Dienst in Abschnitt 2 steht. Steht er in Abschnitt 3 ohne ihren Namen, ist er absichtlich nur für Anter.</li>
     <li><strong>Passwörter und Schlüssel</strong> liegen auf dem MacBook in <span class="addr">mac-mini/secrets.env</span>. Nichts davon steht auf dieser Seite.</li>
   </ul>
 

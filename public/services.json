@@ -8,6 +8,7 @@
     { "id": "plex", "name": "Plex", "url": "https://app.plex.tv", "desc": "Filme, Serien, Musik", "group": "alltag", "icon": "▶", "host": "mini", "check": "plex" },
     { "id": "immich", "name": "Immich", "url": "https://immich.demxane.com", "desc": "Fotos & Videos, unsere eigene Foto-Cloud", "group": "alltag", "icon": "◫", "host": "mini" },
     { "id": "audiobookshelf", "name": "Audiobookshelf", "url": "https://audiobookshelf.demxane.com", "desc": "Hörbücher & Podcasts", "group": "alltag", "icon": "◉", "host": "mini" },
+    { "id": "hoerbuch", "name": "ReadMeABook", "url": "https://hoerbuch.demxane.com", "desc": "Hörbücher wünschen, landen in Audiobookshelf", "group": "alltag", "icon": "♪", "host": "mini" },
     { "id": "seerr", "name": "Seerr", "url": "https://seerr.demxane.com", "desc": "Filme & Serien wünschen", "group": "alltag", "icon": "⊕", "host": "mini" },
     { "id": "drop", "name": "Drop", "url": "https://drop.demxane.com", "desc": "Dateien ablegen & teilen", "group": "alltag", "icon": "⇩", "host": "mini", "tag": "self-built" },
     { "id": "books", "name": "Shelfmark", "url": "https://books.demxane.com", "desc": "E-Books suchen & in die Bibliothek laden", "group": "alltag", "icon": "▤", "host": "mini" },

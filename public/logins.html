@@ -2,12 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>demxane — logins</title>
 <meta name="description" content="Wer sich bei welchem demxane-Dienst wie anmeldet, wer Zugang hat und wie jemand Neues dazukommt.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/ui.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Cormorant:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <script>
@@ -60,7 +62,7 @@
     font-size: 20px;
     line-height: 1.55;
   }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 16px 96px; }
+  main { max-width: 720px; margin: 0 auto; padding: max(56px, calc(var(--safe-top) + var(--top-edge-h))) max(16px, var(--safe-right)) max(96px, var(--safe-bottom)) max(16px, var(--safe-left)); }
   .mono { font-family: 'DM Mono', monospace; }
   .mark {
     font-family: 'DM Mono', monospace;
@@ -142,6 +144,8 @@
 </style>
 </head>
 <body>
+<!-- Streifen gegen den Glas-Blur der Homescreen-App (ui/ui.css, mobile-ui Regel 16), nie entfernen -->
+<div class="ui-top-edge" aria-hidden="true"></div>
 <main>
   <a class="mark" href="/">demxane</a>
   <h1>Logins</h1>

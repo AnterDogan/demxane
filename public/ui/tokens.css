@@ -1,0 +1,36 @@
+/* Einzige Quelle für Safe-Area, Tastatur/Höhe und Stapelebenen (mobile-ui, Regel 1).
+   Überall sonst nur die Variablen lesen. Prüfung: node scripts/ui-check.mjs
+   ui/viewport.js setzt --kb und --vvh und bei ?safe=… auch --safe-* als
+   Inline-Style auf <html>; das übersteuert diese Werte. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Vom Viewport-Modul (ui/viewport.js) gesetzt: Tastaturhöhe, sichtbare Höhe */
+  --kb: 0px;
+  --vvh: 100dvh;
+
+  /* Was am unteren Rand frei bleiben muss. Bei offener Tastatur gibt es dort
+     keinen Home-Indikator: --kb und --safe-bottom werden nie addiert. */
+  --edge-bottom: var(--safe-bottom);
+
+  /* Streifen gegen den Glas-Blur oben (Regel 16), nur in der Homescreen-App.
+     Im Browser-Tab 0, dort bleibt alles wie vorher. Farbe = Seitenhintergrund
+     (--bg aus index.html, hell/dunkel). */
+  --top-edge-h: 0px;
+  --top-edge-bg: var(--bg, #0c0c0c);
+
+  /* Stapelebenen, nur für Nicht-Modales. Die Suche ist ein <dialog> in der
+     Top Layer und braucht keine (vorher z-index 2000). */
+  --z-top-edge: 100;    /* .ui-top-edge: über allem Nicht-Modalen (Regel 16) */
+}
+
+@media (display-mode: standalone) {
+  :root { --top-edge-h: 8px; }
+}
+
+:root[data-kb-open] {
+  --edge-bottom: 0px;
+}

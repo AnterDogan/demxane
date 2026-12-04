@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>demxane — haus der zeit</title>
 
 <meta property="og:url" content="https://demxane.com">
@@ -24,6 +24,9 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='4' rx='1.5' fill='%23e8e4dd'/%3E%3Crect x='14' y='54' width='36' height='4' rx='1.5' fill='%23e8e4dd'/%3E%3Cpath d='M18 10 L32 30 L46 10' fill='none' stroke='%23e8e4dd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 54 L32 34 L46 54' fill='none' stroke='%23e8e4dd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 12 L32 26 L42 12 Z' fill='%23c8a96e' opacity='0.3'/%3E%3Cpath d='M26 54 L32 44 L38 54 Z' fill='%23c8a96e'/%3E%3Ccircle cx='32' cy='33' r='1.5' fill='%23c8a96e'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="hero-1600.jpg" imagesrcset="hero-900.jpg 900w, hero-1600.jpg 1600w, hero-2340.jpg 2340w" imagesizes="100vw">
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/ui.css">
+<script type="module" src="/ui/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Cormorant:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +45,7 @@
     --status-warn: #d9a441;
     --status-offline: #e05555;
     --status-unknown: rgba(232,228,221,0.3);
-    --hero-h: clamp(520px, 80vh, 880px);
+    --hero-h: clamp(520px, 80svh, 880px);
     --hero-tint: rgba(12,12,12,0.22);
     --hero-scrim: rgba(0,0,0,0.42);
     --hero-shadow: 0 2px 24px rgba(0,0,0,0.35);
@@ -71,7 +74,7 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'DM Mono', monospace;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     position: relative;
   }
@@ -79,7 +82,7 @@
   .container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 3rem;
+    padding: 0 max(3rem, var(--safe-right)) 0 max(3rem, var(--safe-left));
     position: relative;
     z-index: 1;
   }
@@ -138,7 +141,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 3.5rem 0 1.5rem;
+    padding: max(3.5rem, calc(var(--safe-top) + var(--top-edge-h))) 0 1.5rem;
     border-bottom: 1px solid var(--border);
     margin-bottom: 1.5rem;
   }
@@ -327,42 +330,45 @@
     letter-spacing: 0.04em;
   }
 
-  /* Search modal */
-  .search-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 2000;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 15vh;
-  }
-  [data-theme="light"] .search-overlay { background: rgba(0,0,0,0.3); }
-  .search-overlay.active { display: flex; }
-
+  /* Search modal: natives <dialog> in der Top Layer (ui/overlays.js, Dialog).
+     Oben mit Abstand --search-top unter der Statusleiste, endet über der
+     Tastatur; die Trefferliste scrollt darin. */
   .search-modal {
+    --search-top: 15svh;
+    inset: calc(var(--safe-top) + var(--search-top)) 0 auto 0;
+    margin: 0 auto;
     width: 90%;
     max-width: 520px;
+    max-height: calc(var(--vvh) - var(--safe-top) - var(--search-top) - 1rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background: var(--bg2);
+    color: var(--text);
     border: 1px solid var(--border-hover);
     box-shadow: 0 24px 80px rgba(0,0,0,0.5);
-    position: relative;
   }
+  .search-modal:not([open]) { display: none; }
+  .search-modal::backdrop { background: rgba(0,0,0,0.6); }
+  [data-theme="light"] .search-modal::backdrop { background: rgba(0,0,0,0.3); }
   .search-input-wrap { display: flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
   .search-input-wrap span { color: var(--text-dim); font-size: 0.85rem; }
   .search-input {
     flex: 1;
+    min-width: 0;
     background: none;
     border: none;
     outline: none;
     color: var(--text);
     font-family: 'DM Mono', monospace;
-    font-size: 0.8rem;
+    font-size: 16px; /* am Handy mindestens 16px, sonst zoomt iOS (mobile-ui, Regel 10) */
     letter-spacing: 0.04em;
   }
+  @media (min-width: 768px) and (pointer: fine) {
+    .search-input { font-size: 0.8rem; }
+  }
   .search-input::placeholder { color: var(--text-dim); }
-  .search-results { max-height: 320px; overflow-y: auto; }
+  .search-results { max-height: 320px; min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; }
   .search-result {
     display: flex;
     align-items: center;
@@ -567,7 +573,7 @@
   /* Footer */
   footer {
     border-top: 1px solid var(--border);
-    padding: 2rem 0 3rem;
+    padding: 2rem 0 max(3rem, var(--safe-bottom));
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -593,9 +599,9 @@
   }
 
   @media (max-width: 600px) {
-    :root { --hero-h: clamp(320px, 52vh, 460px); }
-    .container { padding: 0 1.5rem; }
-    header { padding: 2.5rem 0 1rem; margin-bottom: 1rem; }
+    :root { --hero-h: clamp(320px, 52svh, 460px); }
+    .container { padding: 0 max(1.5rem, var(--safe-right)) 0 max(1.5rem, var(--safe-left)); }
+    header { padding: max(2.5rem, calc(var(--safe-top) + var(--top-edge-h))) 0 1rem; margin-bottom: 1rem; }
     .hero img { object-position: 58% 40%; }
     .header-top { flex-direction: row; align-items: center; gap: 0.75rem; }
     .wordmark h1 { font-size: 1.8rem; }
@@ -610,7 +616,7 @@
     .host { padding: 0.9rem 1rem; }
     .meters { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 1rem; }
     .search-trigger { margin-bottom: 1.5rem; }
-    .search-overlay { padding-top: 5vh; }
+    .search-modal { --search-top: 5svh; }
     .search-hints { gap: 0.6rem; }
     .grid { margin-bottom: 2.5rem; }
   }
@@ -677,11 +683,13 @@
 
 </div>
 
-<div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
-  <div class="search-modal">
+<!-- Streifen gegen den Glas-Blur der Homescreen-App (ui/ui.css, mobile-ui Regel 16), nie entfernen -->
+<div class="ui-top-edge" aria-hidden="true"></div>
+
+<dialog class="ui-dialog search-modal" id="search-overlay" aria-label="Service suchen">
     <div class="search-input-wrap">
       <span>&#9906;</span>
-      <input class="search-input" id="search-input" type="text" placeholder="Service suchen..." autocomplete="off">
+      <input class="search-input" id="search-input" type="text" placeholder="Service suchen..." autocomplete="off" enterkeyhint="search" data-autofocus>
     </div>
     <div class="search-results" id="search-results"></div>
     <div class="search-hints">
@@ -691,8 +699,7 @@
       <span><kbd>tab</kbd> pin/unpin</span>
       <span><kbd>esc</kbd> schliessen</span>
     </div>
-  </div>
-</div>
+</dialog>
 
 <script>
   // ============================================================
@@ -1067,21 +1074,28 @@
   // Suche (Cmd+K)
   // ============================================================
   let activeResultIdx = -1;
+  let searchDialog = null;
 
+  // Die Suche ist ein natives <dialog> (ui/overlays.js): Top Layer, Hintergrund
+  // inert, Escape, Tap daneben und Zurück-Geste schliessen. openSearch läuft
+  // synchron im Tap, damit iOS die Tastatur öffnet (mobile-ui, Regel 11).
   function openSearch() {
-    $('search-overlay').classList.add('active');
     const input = $('search-input');
     input.value = '';
-    input.focus();
     activeResultIdx = -1;
     renderSearchResults('');
+    if (!searchDialog && window.ui) searchDialog = new window.ui.Dialog($('search-overlay'));
+    if (searchDialog) searchDialog.open();
+    else { $('search-overlay').showModal(); input.focus(); }
   }
-  function closeSearch() { $('search-overlay').classList.remove('active'); }
+  function closeSearch() {
+    if (searchDialog) searchDialog.close();
+    else if ($('search-overlay').open) $('search-overlay').close();
+  }
 
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); return; }
-    if (e.key === 'Escape') { closeSearch(); return; }
-    if (!$('search-overlay').classList.contains('active')) return;
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); if (!$('search-overlay').open) openSearch(); return; }
+    if (!$('search-overlay').open) return;
 
     const results = document.querySelectorAll('.search-result');
     if (e.key === 'ArrowDown') {

@@ -15,6 +15,8 @@ Startseite für alle Dienste auf dem Mac Mini und bei Cloudflare. Läuft als Clo
 | `schema.sql` | Tabellen der D1-Datenbank `demxane-status`. |
 | `mini/demxane-stats.sh` | Läuft auf dem Mini jede Minute (LaunchAgent `com.demxane.stats`), sammelt CPU, RAM, Swap, Platten, Container, Plex und schickt sie an `/api/push`. |
 | `mini/com.demxane.stats.plist` | LaunchAgent dazu (`~/Library/LaunchAgents/` auf dem Mini). |
+| `public/ui/` | Mobile-UI-Bausteine (Skill mobile-ui): `tokens.css` ist die einzige Quelle für Safe-Area, Tastatur und Stapelebenen, `overlays.js` (Suche als `<dialog>` mit Zurück-Geste), `viewport.js`, `debug.js` (Messwerte mit `?debug=1`), `ui.css` (inkl. Streifen gegen den Glas-Blur der Homescreen-App). |
+| `scripts/ui-check.mjs` | Prüfskript dazu, **vor jedem Push** `node scripts/ui-check.mjs` (Exit 0 nötig; Konfiguration `ui-check.config.json`). |
 | `scripts/cf-hub-access.py` | Cloudflare Access vor die Seite stellen (Login per Google oder E-Mail-Code). |
 
 ## Geheimnisse

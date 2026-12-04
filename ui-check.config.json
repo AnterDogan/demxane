@@ -1,0 +1,5 @@
+{
+	"tokens": ["public/ui/tokens.css", "public/ui/debug.js"],
+	"primitives": ["public/ui/"],
+	"ignore": []
+}

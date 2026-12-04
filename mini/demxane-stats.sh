@@ -35,6 +35,13 @@ while IFS='|' read -r id label mount; do
   if [ -n "$line" ]; then
     total=$(echo "$line" | awk '{print $2}')
     used=$(echo "$line" | awk '{print $3}')
+    avail=$(echo "$line" | awk '{print $4}')
+    # macOS: "/" ist nur das versiegelte Systemvolume (konstant ~15 GB). Die
+    # Nutzdaten liegen auf /System/Volumes/Data im selben APFS-Container, die
+    # "Used"-Spalte von "/" sieht davon nichts. total-avail erfasst den Container.
+    if [ "$id" = "system" ]; then
+      used=$((total - avail))
+    fi
     DISKS+="$id|$label|$total|$used"$'\n'
   else
     DISKS+="$id|$label|-|-"$'\n'
@@ -47,8 +54,8 @@ photos|Fotos|/Volumes/PrivateCloud
 audio|Audio|/Volumes/MS Audio
 LIST
 
-DOCKER_PS=$(docker ps -a --format '{{.Names}}|{{.State}}' 2>/dev/null)
-DOCKER_STATS=$(docker stats --no-stream --format '{{.Name}}|{{.CPUPerc}}|{{.MemUsage}}' 2>/dev/null)
+DOCKER_PS=$(perl -e 'alarm 20; exec @ARGV' docker ps -a --format '{{.Names}}|{{.State}}' 2>/dev/null)
+DOCKER_STATS=$(perl -e 'alarm 20; exec @ARGV' docker stats --no-stream --format '{{.Name}}|{{.CPUPerc}}|{{.MemUsage}}' 2>/dev/null)
 
 # --- JSON bauen ------------------------------------------------------------
 JSON=$(CPU_LINE="$CPU_LINE" VMSTAT="$VMSTAT" SWAP_LINE="$SWAP_LINE" MEMSIZE="$MEMSIZE" BOOT_SEC="$BOOT_SEC" \
